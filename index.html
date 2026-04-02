@@ -3,19 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Atas de Reunião — Plur Movimento & Viva Fisio</title>
+  <title>Plur Movimento — Documentação Estratégica</title>
   <style>
     :root {
-      --plur:   #1a1a2e;
-      --accent: #e94560;
-      --light:  #f5f5f5;
-      --card:   #ffffff;
-      --muted:  #6b7280;
-      --border: #e5e7eb;
-      --green:  #10b981;
-      --yellow: #f59e0b;
-      --blue:   #3b82f6;
-      --red:    #ef4444;
+      --plur:   #1a1a2e; --accent: #e94560; --light: #f5f5f5;
+      --card:   #ffffff; --muted:  #6b7280; --border: #e5e7eb;
+      --green:  #10b981; --yellow: #f59e0b; --blue:   #3b82f6; --red: #ef4444;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--light); color: #1f2937; line-height: 1.65; }
@@ -28,9 +21,9 @@
     header h1 span { color: var(--accent); }
     header p { font-size: 1rem; color: #a1a1aa; margin-top: .4rem; }
 
-    /* NAV TABS */
-    .nav-tabs { background: var(--card); border-bottom: 1px solid var(--border); display: flex; justify-content: center; gap: 0; overflow-x: auto; }
-    .tab-btn { padding: 1rem 1.75rem; font-size: .9rem; font-weight: 600; color: var(--muted); background: none; border: none; border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; transition: all .2s; }
+    /* NAV */
+    .nav-tabs { background: var(--card); border-bottom: 1px solid var(--border); display: flex; justify-content: center; overflow-x: auto; }
+    .tab-btn { padding: 1rem 1.5rem; font-size: .88rem; font-weight: 600; color: var(--muted); background: none; border: none; border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; transition: all .2s; }
     .tab-btn:hover { color: var(--plur); }
     .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
 
@@ -40,61 +33,68 @@
 
     /* META STRIP */
     .meta-strip { background: var(--card); border: 1px solid var(--border); border-radius: 12px; display: flex; flex-wrap: wrap; margin-bottom: 2rem; overflow: hidden; }
-    .meta-item { padding: 1rem 1.5rem; text-align: center; flex: 1; min-width: 120px; border-right: 1px solid var(--border); }
+    .meta-item { padding: 1rem 1.5rem; text-align: center; flex: 1; min-width: 110px; border-right: 1px solid var(--border); }
     .meta-item:last-child { border-right: none; }
     .meta-item .label { font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
-    .meta-item .value { font-size: .95rem; font-weight: 700; color: var(--plur); margin-top: .25rem; }
+    .meta-item .value { font-size: .95rem; font-weight: 700; color: var(--plur); margin-top: .2rem; }
 
     /* SECTION TITLE */
-    .section-title { display: flex; align-items: center; gap: .75rem; font-size: 1rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--plur); margin: 2.5rem 0 1rem; }
-    .section-title .line { flex: 1; height: 2px; background: var(--border); }
-    .section-title .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    .st { display: flex; align-items: center; gap: .75rem; font-size: 1rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--plur); margin: 2.5rem 0 1rem; }
+    .st .line { flex: 1; height: 2px; background: var(--border); }
+    .st .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
 
     /* CARD */
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; box-shadow: 0 1px 4px rgba(0,0,0,.04); }
-    .card h3 { font-size: 1rem; font-weight: 700; margin-bottom: .6rem; color: var(--plur); }
-    .card p, .card li { font-size: .93rem; color: #374151; }
+    .card h3 { font-size: 1rem; font-weight: 700; margin-bottom: .65rem; color: var(--plur); }
+    .card p, .card li { font-size: .92rem; color: #374151; }
     .card ul { padding-left: 1.2rem; }
     .card ul li { margin-bottom: .35rem; }
 
-    /* GRID */
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    /* GRIDS */
+    .g2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1rem; }
+    .g3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 1rem; }
+    .g4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px,1fr)); gap: 1rem; }
 
     /* HIGHLIGHT CARD */
-    .hl-card { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 12px; padding: 1.25rem 1.5rem; }
-    .hl-card.green { border-left-color: var(--green); }
-    .hl-card.yellow { border-left-color: var(--yellow); }
-    .hl-card.blue  { border-left-color: var(--blue); }
-    .hl-card .hl-label { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: .35rem; }
-    .hl-card .hl-value { font-size: .95rem; font-weight: 600; color: var(--plur); }
+    .hl { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 12px; padding: 1.25rem 1.5rem; }
+    .hl.green  { border-left-color: var(--green); }
+    .hl.yellow { border-left-color: var(--yellow); }
+    .hl.blue   { border-left-color: var(--blue); }
+    .hl .lbl { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: .3rem; }
+    .hl .val { font-size: .95rem; font-weight: 600; color: var(--plur); }
+
+    /* BIG STAT */
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; text-align: center; }
+    .stat .sn { font-size: 1.9rem; font-weight: 800; color: var(--accent); line-height: 1; }
+    .stat .sl { font-size: .8rem; color: var(--muted); margin-top: .3rem; }
 
     /* DELIVERABLES */
-    .deliverable { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.5rem; display: flex; gap: 1.25rem; align-items: flex-start; margin-bottom: 1rem; }
-    .deliverable .num { width: 38px; height: 38px; border-radius: 50%; background: var(--plur); color: #fff; font-weight: 800; font-size: 1rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .deliverable .num.red  { background: var(--accent); }
-    .deliverable .num.blue { background: var(--blue); }
-    .deliverable .body h4 { font-size: .95rem; font-weight: 700; color: var(--plur); margin-bottom: .3rem; }
-    .deliverable .body p  { font-size: .88rem; color: #6b7280; margin-bottom: .4rem; }
+    .dlv { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.5rem; display: flex; gap: 1.25rem; align-items: flex-start; margin-bottom: 1rem; }
+    .dlv .num { width: 38px; height: 38px; border-radius: 50%; background: var(--plur); color: #fff; font-weight: 800; font-size: 1rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .dlv .num.red  { background: var(--accent); }
+    .dlv .num.blue { background: var(--blue); }
+    .dlv .body h4 { font-size: .95rem; font-weight: 700; color: var(--plur); margin-bottom: .3rem; }
+    .dlv .body p  { font-size: .88rem; color: #6b7280; margin-bottom: .4rem; }
     .deadline { display: inline-flex; align-items: center; gap: .3rem; background: #fef3c7; color: #92400e; font-size: .75rem; font-weight: 700; padding: .2rem .65rem; border-radius: 999px; }
 
     /* TIMELINE */
-    .timeline { position: relative; padding-left: 1.5rem; }
-    .timeline::before { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+    .tl { position: relative; padding-left: 1.5rem; }
+    .tl::before { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: var(--border); }
     .tl-item { position: relative; padding: 0 0 1.5rem 1.5rem; }
     .tl-item::before { content: ''; position: absolute; left: -1px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--card); box-shadow: 0 0 0 2px var(--accent); }
-    .tl-item .tl-month { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin-bottom: .15rem; }
-    .tl-item .tl-title { font-size: .93rem; font-weight: 700; color: var(--plur); }
-    .tl-item .tl-desc  { font-size: .85rem; color: var(--muted); margin-top: .15rem; }
+    .tl-item .tm { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin-bottom: .15rem; }
+    .tl-item .tt { font-size: .93rem; font-weight: 700; color: var(--plur); }
+    .tl-item .td { font-size: .85rem; color: var(--muted); margin-top: .15rem; }
 
     /* DECISIONS */
-    .decision { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.25rem; display: flex; gap: 1rem; align-items: flex-start; margin-bottom: .65rem; }
-    .decision .icon { font-size: 1.25rem; flex-shrink: 0; margin-top: .05rem; }
-    .decision .text { font-size: .9rem; color: #374151; }
-    .decision .text strong { color: var(--plur); }
+    .dec { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.25rem; display: flex; gap: 1rem; align-items: flex-start; margin-bottom: .65rem; }
+    .dec .icon { font-size: 1.25rem; flex-shrink: 0; margin-top: .05rem; }
+    .dec .text { font-size: .9rem; color: #374151; }
+    .dec .text strong { color: var(--plur); }
 
     /* TABLE */
-    .tbl-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 1rem; }
+    .tw { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 1rem; }
     table { width: 100%; border-collapse: collapse; background: var(--card); font-size: .88rem; }
     th { background: var(--plur); color: #fff; padding: .75rem 1rem; text-align: left; font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; }
     td { padding: .7rem 1rem; border-bottom: 1px solid var(--border); color: #374151; vertical-align: top; }
@@ -108,204 +108,159 @@
     .pill.green  { background: #d1fae5; color: #065f46; }
     .pill.blue   { background: #dbeafe; color: #1e40af; }
 
-    /* GARGALO BAR */
-    .gargalo { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.25rem; display: flex; gap: 1rem; align-items: center; margin-bottom: .65rem; }
-    .gargalo .g-icon { font-size: 1.3rem; flex-shrink: 0; }
-    .gargalo .g-body { flex: 1; }
-    .gargalo .g-title { font-size: .93rem; font-weight: 700; color: var(--plur); }
-    .gargalo .g-desc  { font-size: .83rem; color: var(--muted); }
+    /* GARGALO */
+    .grg { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.25rem; display: flex; gap: 1rem; align-items: center; margin-bottom: .65rem; }
+    .grg .gi { font-size: 1.3rem; flex-shrink: 0; }
+    .grg .gb { flex: 1; }
+    .grg .gt { font-size: .93rem; font-weight: 700; color: var(--plur); }
+    .grg .gd { font-size: .83rem; color: var(--muted); }
 
-    /* STEPS */
+    /* STEP */
     .step { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
-    .step .step-num { font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); margin-bottom: .35rem; }
+    .step .sn { font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); margin-bottom: .35rem; }
     .step p { font-size: .88rem; color: #374151; }
 
-    /* FOOTER */
-    footer { text-align: center; padding: 2.5rem 1rem; color: var(--muted); font-size: .8rem; border-top: 1px solid var(--border); }
+    /* QUOTE */
+    .quote { background: var(--plur); color: #fff; border-radius: 12px; padding: 1.5rem 2rem; margin: 1rem 0; position: relative; }
+    .quote::before { content: '"'; font-size: 5rem; color: var(--accent); opacity: .3; position: absolute; top: -1rem; left: 1rem; line-height: 1; }
+    .quote p { font-size: 1.05rem; font-weight: 600; font-style: italic; position: relative; z-index: 1; }
+    .quote .author { font-size: .8rem; color: #a1a1aa; margin-top: .5rem; }
 
-    @media (max-width: 600px) {
-      .meta-item { padding: .75rem 1rem; }
-      .deliverable { flex-direction: column; gap: .75rem; }
-      .tab-btn { padding: .75rem 1rem; font-size: .82rem; }
+    /* COMPARE */
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .compare-col { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+    .compare-col.bad  { border-top: 4px solid var(--red); }
+    .compare-col.good { border-top: 4px solid var(--green); }
+    .compare-col h4 { font-size: .85rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; margin-bottom: .75rem; }
+    .compare-col.bad  h4 { color: var(--red); }
+    .compare-col.good h4 { color: var(--green); }
+    .compare-col li { font-size: .88rem; color: #374151; margin-bottom: .4rem; padding-left: 1rem; position: relative; list-style: none; }
+    .compare-col.bad  li::before { content: '✗'; position: absolute; left: 0; color: var(--red); }
+    .compare-col.good li::before { content: '✓'; position: absolute; left: 0; color: var(--green); }
+
+    /* PROFILE TABLE */
+    .ptbl { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); font-size: .88rem; margin-bottom: 1rem; }
+    .ptbl th { background: var(--plur); color: #fff; padding: .75rem 1rem; text-align: left; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+    .ptbl td { padding: .75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .ptbl tr:last-child td { border-bottom: none; }
+    .ptbl tr:nth-child(even) td { background: #fafafa; }
+
+    /* VALUATION */
+    .val-box { background: var(--plur); color: #fff; border-radius: 12px; padding: 2rem; text-align: center; margin-bottom: 1rem; }
+    .val-box .vn { font-size: 2.5rem; font-weight: 800; color: var(--accent); }
+    .val-box .vl { font-size: .85rem; color: #a1a1aa; margin-top: .3rem; }
+
+    footer { text-align: center; padding: 2.5rem 1rem; color: var(--muted); font-size: .8rem; border-top: 1px solid var(--border); margin-top: 3rem; }
+
+    @media (max-width: 640px) {
+      .compare { grid-template-columns: 1fr; }
+      .dlv { flex-direction: column; gap: .75rem; }
+      .tab-btn { padding: .75rem 1rem; font-size: .8rem; }
     }
   </style>
 </head>
 <body>
 
 <header>
-  <div class="badge">Atas de Reunião</div>
-  <h1>Plur Movimento <span>&</span> Viva Fisio</h1>
-  <p>Documentação das reuniões estratégicas e operacionais do projeto</p>
+  <div class="badge">Documentação Estratégica</div>
+  <h1>Plur <span>Movimento</span> & Viva Fisio</h1>
+  <p>Atas de reunião, manifesto de marca e visão estratégica do projeto</p>
 </header>
 
 <div class="nav-tabs">
-  <button class="tab-btn active" onclick="showTab('op')">Reunião Operacional</button>
-  <button class="tab-btn" onclick="showTab('est')">Reunião Estratégica</button>
+  <button class="tab-btn active"  onclick="showTab('op',this)">Reunião Operacional</button>
+  <button class="tab-btn"         onclick="showTab('est',this)">Reunião Estratégica</button>
+  <button class="tab-btn"         onclick="showTab('marca',this)">A Plur</button>
+  <button class="tab-btn"         onclick="showTab('prog',this)">Programas</button>
+  <button class="tab-btn"         onclick="showTab('visao',this)">Nova Visão</button>
 </div>
 
-<!-- ═══════════════════════════════════════════════════
-     PÁGINA 1 — REUNIÃO OPERACIONAL
-════════════════════════════════════════════════════ -->
+<!-- ══════════════════════════════════════════════════
+     TAB 1 — REUNIÃO OPERACIONAL
+══════════════════════════════════════════════════ -->
 <div id="page-op" class="page active">
-
   <div class="meta-strip">
+    <div class="meta-item"><div class="label">Data</div><div class="value">Março 2026</div></div>
     <div class="meta-item"><div class="label">Tipo</div><div class="value">Operacional</div></div>
     <div class="meta-item"><div class="label">Duração</div><div class="value">~60 min</div></div>
-    <div class="meta-item"><div class="label">Formato</div><div class="value">Remoto</div></div>
     <div class="meta-item"><div class="label">Participantes</div><div class="value">4</div></div>
     <div class="meta-item"><div class="label">Decisões</div><div class="value" style="color:var(--accent)">10</div></div>
   </div>
 
-  <!-- PARTICIPANTES -->
-  <div class="section-title"><div class="dot"></div>Participantes<div class="line"></div></div>
-  <div class="grid-2">
-    <div class="hl-card"><div class="hl-label">Consultor / Facilitador</div><div class="hl-value">Luiz Portal</div></div>
-    <div class="hl-card"><div class="hl-label">Fundador — Plur Movimento</div><div class="hl-value">Theo (Tel)</div></div>
-    <div class="hl-card blue"><div class="hl-label">Gestão / Sócia Operacional</div><div class="hl-value">Lani</div></div>
-    <div class="hl-card blue"><div class="hl-label">Consultor de Sistemas</div><div class="hl-value">Cleber</div></div>
+  <div class="st"><div class="dot"></div>Participantes<div class="line"></div></div>
+  <div class="g2">
+    <div class="hl"><div class="lbl">Consultor / Facilitador</div><div class="val">Luiz Portal</div></div>
+    <div class="hl"><div class="lbl">Fundador — Plur Movimento</div><div class="val">Theo (Tel)</div></div>
+    <div class="hl blue"><div class="lbl">Gestão / Sócia Operacional</div><div class="val">Lani</div></div>
+    <div class="hl blue"><div class="lbl">Consultor de Sistemas</div><div class="val">Cleber</div></div>
   </div>
 
-  <!-- GARGALOS -->
-  <div class="section-title"><div class="dot"></div>Gargalos por Impacto<div class="line"></div></div>
-  <div class="gargalo"><div class="g-icon">🔴</div><div class="g-body"><div class="g-title">RH / Atendimento — Ana não qualifica leads</div><div class="g-desc">Leads do tráfego chegam e não são convertidos. Gargalo que consome todo o resultado do investimento em mídia paga.</div></div><span class="pill red">Crítico</span></div>
-  <div class="gargalo"><div class="g-icon">🔴</div><div class="g-body"><div class="g-title">Marketing / Flora — atrasos e ausência de comunicação</div><div class="g-desc">Post pendente há uma semana. Postando conteúdo pessoal enquanto ignora demandas do cliente. Denise (Viva Fisio) quis encerrar contrato.</div></div><span class="pill red">Crítico</span></div>
-  <div class="gargalo"><div class="g-icon">🟡</div><div class="g-body"><div class="g-title">Tráfego / Pedro — curva de aprendizado lenta</div><div class="g-desc">CAC ainda alto. Fase de cash burning. Luiz sugere trazer expert externo (~R$1k/2h) ao invés de queimar 3 meses de ajuste.</div></div><span class="pill yellow">Alto</span></div>
-  <div class="gargalo"><div class="g-icon">🟡</div><div class="g-body"><div class="g-title">Financeiro — controle não implantado no Next Fit</div><div class="g-desc">Entradas e saídas não registradas no sistema. Não impede crescimento agora, mas cobra preço no futuro.</div></div><span class="pill yellow">Médio</span></div>
-  <div class="gargalo"><div class="g-icon">🟢</div><div class="g-body"><div class="g-title">Sistema — curva de aprendizado concluída</div><div class="g-desc">Next Fit em uso. Único gap pendente é o controle financeiro. Resolvível.</div></div><span class="pill green">Baixo</span></div>
+  <div class="st"><div class="dot"></div>Gargalos por Impacto<div class="line"></div></div>
+  <div class="grg"><div class="gi">🔴</div><div class="gb"><div class="gt">RH / Atendimento — Ana não qualifica leads</div><div class="gd">Leads do tráfego chegam e não são convertidos. Gargalo que consome todo o resultado do investimento em mídia paga.</div></div><span class="pill red">Crítico</span></div>
+  <div class="grg"><div class="gi">🔴</div><div class="gb"><div class="gt">Marketing / Flora — atrasos e ausência de comunicação</div><div class="gd">Post pendente há uma semana. Postando conteúdo pessoal enquanto ignora demandas. Denise (Viva Fisio) quis encerrar contrato.</div></div><span class="pill red">Crítico</span></div>
+  <div class="grg"><div class="gi">🟡</div><div class="gb"><div class="gt">Tráfego / Pedro — curva de aprendizado lenta</div><div class="gd">CAC ainda alto. Fase de cash burning. Luiz sugere trazer expert externo (~R$1k/2h) ao invés de queimar 3 meses de ajuste.</div></div><span class="pill yellow">Alto</span></div>
+  <div class="grg"><div class="gi">🟡</div><div class="gb"><div class="gt">Financeiro — controle não implantado no Next Fit</div><div class="gd">Entradas e saídas não registradas no sistema. Não impede crescimento agora, mas cobra preço no futuro.</div></div><span class="pill yellow">Médio</span></div>
+  <div class="grg"><div class="gi">🟢</div><div class="gb"><div class="gt">Sistema — curva de aprendizado concluída</div><div class="gd">Next Fit em uso. Único gap: controle financeiro.</div></div><span class="pill green">Baixo</span></div>
 
-  <!-- TIME -->
-  <div class="section-title"><div class="dot"></div>Time & RH<div class="line"></div></div>
-  <div class="card">
-    <h3>Equipe atual — 5 professores</h3>
-    <ul>
-      <li><strong>Átila</strong> — segurou a academia no momento crítico, mas sem evolução ou ambição</li>
-      <li><strong>Ama</strong> — em operação</li>
-      <li><strong>Luiz</strong> — empenhado, pouca experiência</li>
-      <li><strong>Lucas</strong> — novo, entra <strong>terças e quintas manhã (CrossFit Kids)</strong>. Dom natural com crianças. Caminho para coordenador.</li>
-      <li><strong>Theo</strong> — fundador e treinador</li>
-    </ul>
-  </div>
-  <div class="grid-2">
+  <div class="st"><div class="dot"></div>Time & RH<div class="line"></div></div>
+  <div class="g2">
+    <div class="card">
+      <h3>Equipe atual — 5 professores</h3>
+      <ul>
+        <li><strong>Átila</strong> — segurou a academia no momento crítico; sem evolução ou ambição</li>
+        <li><strong>Ama</strong> — em operação</li>
+        <li><strong>Luiz</strong> — empenhado, pouca experiência</li>
+        <li><strong>Lucas</strong> — novo, inicia CrossFit Kids <strong>terças e quintas manhã</strong>. Dom natural com crianças. Caminho para coordenador.</li>
+        <li><strong>Theo</strong> — fundador e treinador</li>
+      </ul>
+    </div>
     <div class="card">
       <h3>🔴 Pesquisa de clima — resultado crítico</h3>
       <p>Maioria dos colaboradores são <strong>detratores</strong>. Eduardo (implantador do Next Fit) relatou funcionários falando mal da academia para clientes.</p>
-      <p style="margin-top:.6rem;font-weight:700;color:var(--accent)">→ Decisão: plano de substituição de time. Ponto final.</p>
-    </div>
-    <div class="card">
-      <h3>🟡 Vaga de recepcionista / vendedora</h3>
-      <ul>
-        <li>Jéssica Sheffer: filho autista, horários incompatíveis</li>
-        <li>Renata: prioridade fim de semana livre (décadas em shopping)</li>
-        <li>Flaviana (via Dani Lima): entrevista agendada</li>
-        <li><strong>Ação:</strong> publicar em grupos de Instagram (~R$60–70)</li>
-      </ul>
+      <p style="margin-top:.65rem;font-weight:700;color:var(--accent)">→ Decisão: plano de substituição de time. Ponto final.</p>
     </div>
   </div>
 
-  <!-- MARKETING -->
-  <div class="section-title"><div class="dot"></div>Marketing & Conteúdo<div class="line"></div></div>
+  <div class="st"><div class="dot"></div>Marketing & Conteúdo<div class="line"></div></div>
   <div class="card">
     <h3>Situação Flora — ultimato dado</h3>
     <ul>
-      <li>Marketing compartilhado Plur + Viva Fisio</li>
-      <li>Post pendente há 1 semana com Lani</li>
-      <li>Flora posta conteúdo pessoal no Instagram enquanto ignora demandas</li>
-      <li>Denise (Viva Fisio) quis encerrar — revertido por ora</li>
-      <li>Flora adicionou pessoa na equipe para cobrir o buraco</li>
+      <li>Post pendente há 1 semana com Lani. Posta conteúdo pessoal enquanto ignora demandas.</li>
+      <li>Denise (Viva Fisio) quis encerrar — revertido. Flora adicionou pessoa na equipe.</li>
     </ul>
     <p style="margin-top:.75rem"><strong>Decisão:</strong> prazo de <span class="pill red">1 mês</span> para melhora drástica. Sem melhora: contrato encerrado.</p>
-    <p style="margin-top:.5rem"><strong>Ação imediata:</strong> estabelecer SLAs por escrito — tempo de edição de vídeo, post estático, tempo de resposta a solicitações.</p>
+    <p style="margin-top:.5rem"><strong>Ação:</strong> SLAs por escrito — tempo de edição de vídeo, post estático, tempo de resposta.</p>
   </div>
 
-  <!-- TRÁFEGO / CAC -->
-  <div class="section-title"><div class="dot"></div>Tráfego Pago & CAC<div class="line"></div></div>
-  <div class="grid-2">
-    <div class="card">
-      <h3>Status — Pedro (gestor de tráfego)</h3>
-      <ul>
-        <li>Custo: <strong>R$800/mês</strong></li>
-        <li>Tráfego começou a tracionar (fase de ajuste)</li>
-        <li>Referência: Vox Freeway levou 8 meses para CAC cair 2/3</li>
-        <li>Ainda em <strong>cash burning</strong> (posicionamento)</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Proposta para acelerar</h3>
-      <p>Contratar <strong>expert externo de tráfego para academias</strong> (SP) por 2h (~R$1.000) para diagnóstico certeiro.</p>
-      <p style="margin-top:.5rem;font-style:italic;color:var(--muted)">"3 meses de cash burning é mais caro que R$1k com um cara que aponta o erro em 2 horas."</p>
-    </div>
-  </div>
-
-  <!-- BOT / IA -->
-  <div class="section-title"><div class="dot"></div>IA de Qualificação de Leads<div class="line"></div></div>
-  <div class="card" style="margin-bottom:1rem">
-    <h3>Base já existente — Agente da Recepção</h3>
-    <p>Documentos da Plur, perfis DISC, funil de vendas e scripts de atendimento já carregados na IA. A base está pronta — precisa ser ativada para uso proativo.</p>
-  </div>
-  <div class="tbl-wrap">
+  <div class="st"><div class="dot"></div>IA de Qualificação de Leads<div class="line"></div></div>
+  <div class="card" style="margin-bottom:1rem"><h3>Agente da Recepção — base já existente</h3><p>Documentos da Plur, perfis DISC, funil de vendas e scripts de atendimento já carregados na IA. A base está pronta — precisa ser ativada para uso proativo e convertida de modo passivo para ativo.</p></div>
+  <div class="tw">
     <table>
       <thead><tr><th>Ferramenta</th><th>Pontos Fortes</th><th>Pontos Fracos</th><th>Custo</th></tr></thead>
       <tbody>
-        <tr><td><strong>Daniel</strong> (tool própria)</td><td>Integra API Next Fit, agenda automaticamente, parece humano, integra Viva Fisio</td><td>Ferramenta imatura, Daniel disperso e não confiável em prazo</td><td>~R$500/mês</td></tr>
-        <tr><td><strong>ManyChat</strong></td><td>Gatilho por comentário no Instagram, 1º contato gratuito (cliente ativa), fluxo de qualificação</td><td>Fluxo de botões, menos fluido</td><td>A verificar</td></tr>
-        <tr><td><strong>DualTalk</strong></td><td>Omnichannel (IG, WhatsApp, Messenger), amigo da Lani — acesso privilegiado</td><td>Focado em concessionárias</td><td>A verificar</td></tr>
+        <tr><td><strong>Daniel</strong></td><td>Integra API Next Fit, agenda automaticamente, parece humano</td><td>Ferramenta imatura, Daniel disperso</td><td>~R$500/mês</td></tr>
+        <tr><td><strong>ManyChat</strong></td><td>Gatilho por comentário no Instagram, 1º contato gratuito</td><td>Fluxo de botões, menos fluido</td><td>A verificar</td></tr>
+        <tr><td><strong>DualTalk</strong></td><td>Omnichannel (IG, WhatsApp, Messenger), contato privilegiado via Lani</td><td>Focado em concessionárias</td><td>A verificar</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="decision"><div class="icon">✅</div><div class="text"><strong>Decisão:</strong> Cleber faz pesquisa comparativa (custo, funções, integração Next Fit) entre as 3 ferramentas para tomada de decisão.</div></div>
-  <div class="decision"><div class="icon">💡</div><div class="text"><strong>Bônus — Manus + Instagram:</strong> Luiz Portal citou integração do Manus com Instagram para prospecção ativa — agente pesquisa perfis com aderência ao ICP, segue, curte e aquece o lead antes dele saber que é lead. Relevante para fase futura.</div></div>
+  <div class="dec"><div class="icon">✅</div><div class="text"><strong>Decisão:</strong> Cleber faz pesquisa comparativa entre as 3 ferramentas — custo, funções e integração Next Fit.</div></div>
 
-  <!-- PRECIFICAÇÃO -->
-  <div class="section-title"><div class="dot"></div>Nova Estrutura de Precificação<div class="line"></div></div>
-  <div class="card">
-    <h3>Modalidades a precificar</h3>
-    <div class="grid-3" style="margin-top:.75rem">
-      <span class="pill blue" style="font-size:.8rem;padding:.35rem .8rem">CrossFit (já existe)</span>
-      <span class="pill blue" style="font-size:.8rem;padding:.35rem .8rem">CrossFit Kids (novo)</span>
-      <span class="pill blue" style="font-size:.8rem;padding:.35rem .8rem">Capoeira (sublocação)</span>
-      <span class="pill yellow" style="font-size:.8rem;padding:.35rem .8rem">Pilates Mat Solo (novo)</span>
-      <span class="pill yellow" style="font-size:.8rem;padding:.35rem .8rem">Sessões de Movimento</span>
-    </div>
-  </div>
-  <div class="tbl-wrap">
+  <div class="st"><div class="dot"></div>Nova Estrutura de Precificação<div class="line"></div></div>
+  <div class="tw">
     <table>
       <thead><tr><th>Plano</th><th>Descrição</th><th>Lógica Comercial</th></tr></thead>
       <tbody>
-        <tr><td><strong>Individual</strong></td><td>Uma modalidade com descontos por fidelidade (mensal / semestral / anual)</td><td>Base atual — downsell para quem não tem condição</td></tr>
+        <tr><td><strong>Individual</strong></td><td>Uma modalidade com descontos por fidelidade (mensal / semestral / anual)</td><td>Base atual — downsell</td></tr>
         <tr><td><strong>Passaporte</strong> (~R$600)</td><td>Acesso a múltiplas modalidades com horas limitadas</td><td>Percepção de ganho, agenda gerenciada pela IA</td></tr>
-        <tr><td><strong>Combo 2 modalidades</strong> (~R$800)</td><td>Ilimitado nas duas modalidades escolhidas</td><td>Clareza e sem restrição de horário</td></tr>
-        <tr><td><strong>Full</strong></td><td>Acesso ilimitado a todas as modalidades</td><td>Premium — upsell com 1ª semana de experiência grátis</td></tr>
+        <tr><td><strong>Combo 2 modalidades</strong> (~R$800)</td><td>Ilimitado nas duas modalidades escolhidas</td><td>Sem restrição de horário — upsell</td></tr>
+        <tr><td><strong>Full</strong></td><td>Acesso ilimitado a todas as modalidades</td><td>Premium — 1ª semana grátis para testar</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="decision"><div class="icon">💡</div><div class="text"><strong>1ª semana grátis no melhor plano</strong> para todo novo aluno — ele experimenta tudo antes de escolher. Estímulo natural ao upsell.</div></div>
-  <div class="decision"><div class="icon">📊</div><div class="text"><strong>Precificação progressiva:</strong> levantar base de custo com projeção de alta performance → definir preço atual + reajustes homeopáticos futuros já mapeados.</div></div>
 
-  <!-- FINANCEIRO -->
-  <div class="section-title"><div class="dot"></div>Controle Financeiro — Next Fit<div class="line"></div></div>
-  <div class="grid-2">
-    <div class="card">
-      <h3>O que precisa ser feito</h3>
-      <ul>
-        <li>Todas as <strong>entradas</strong> registradas e endereçadas</li>
-        <li>Todas as <strong>saídas</strong> registradas e endereçadas</li>
-        <li>Distribuir tarefas na rotina semanal de <strong>Morgana</strong></li>
-        <li>O que Morgana não cobrir → Theo absorve</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Ações imediatas</h3>
-      <ul>
-        <li><strong>Alane</strong> coleta material de suporte do Next Fit (manual, FAQ, vídeos)</li>
-        <li><strong>Cleber</strong> estrutura IA de financeiro integrada ao sistema</li>
-        <li><strong>Morgana</strong> informa disponibilidade semanal → gerar rotina</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- DECISÕES -->
-  <div class="section-title"><div class="dot"></div>Decisões & Ações<div class="line"></div></div>
-  <div class="tbl-wrap">
+  <div class="st"><div class="dot"></div>Decisões & Ações<div class="line"></div></div>
+  <div class="tw">
     <table>
       <thead><tr><th>#</th><th>Decisão / Ação</th><th>Responsável</th><th>Prazo</th></tr></thead>
       <tbody>
@@ -322,14 +277,12 @@
       </tbody>
     </table>
   </div>
-
 </div>
 
-<!-- ═══════════════════════════════════════════════════
-     PÁGINA 2 — REUNIÃO ESTRATÉGICA (Dez 2024)
-════════════════════════════════════════════════════ -->
+<!-- ══════════════════════════════════════════════════
+     TAB 2 — REUNIÃO ESTRATÉGICA
+══════════════════════════════════════════════════ -->
 <div id="page-est" class="page">
-
   <div class="meta-strip">
     <div class="meta-item"><div class="label">Data</div><div class="value">17 Dez 2024</div></div>
     <div class="meta-item"><div class="label">Duração</div><div class="value">~30 min</div></div>
@@ -337,90 +290,356 @@
     <div class="meta-item"><div class="label">Status</div><div class="value" style="color:var(--green)">✓ Concluída</div></div>
   </div>
 
-  <div class="section-title"><div class="dot"></div>Contexto do Projeto<div class="line"></div></div>
-  <div class="grid-2">
-    <div class="hl-card"><div class="hl-label">Cliente</div><div class="hl-value">Plur Movimento</div></div>
-    <div class="hl-card"><div class="hl-label">Responsável</div><div class="hl-value">Theo (Tel) — fundador e treinador</div></div>
-    <div class="hl-card"><div class="hl-label">Ecossistema</div><div class="hl-value">Plur + Viva Fisio (sublocação)</div></div>
-    <div class="hl-card"><div class="hl-label">Porte</div><div class="hl-value">Micro — ~2 funcionários + sócio</div></div>
+  <div class="st"><div class="dot"></div>Contexto<div class="line"></div></div>
+  <div class="g2">
+    <div class="hl"><div class="lbl">Cliente</div><div class="val">Plur Movimento</div></div>
+    <div class="hl"><div class="lbl">Responsável</div><div class="val">Theo (Tel) — fundador e treinador</div></div>
+    <div class="hl"><div class="lbl">Ecossistema</div><div class="val">Plur + Viva Fisio (sublocação)</div></div>
+    <div class="hl"><div class="lbl">Porte</div><div class="val">Micro — ~2 funcionários + sócio</div></div>
   </div>
-
   <div class="card" style="margin-top:1rem">
-    <h3>Situação Atual</h3>
+    <h3>Situação</h3>
     <ul>
-      <li>Plur Movimento: academia funcional de CrossFit com estrutura de dois andares</li>
-      <li>Viva Fisio subloca parte do espaço físico (térreo)</li>
+      <li>Plur Movimento: academia funcional de CrossFit — dois andares</li>
       <li>Salas superiores disponíveis: <strong>90 m²</strong> e <strong>125 m²</strong></li>
-      <li>Saída turbulenta de sócio anterior → desorganização e queda de alunos</li>
       <li>Contrato de locação vence em <strong>julho de 2025</strong> — ponto crítico</li>
-      <li>BPO financeiro já contratado</li>
+      <li>BPO financeiro já contratado. Saída turbulenta de sócio anterior.</li>
     </ul>
   </div>
 
-  <div class="section-title"><div class="dot"></div>3 Deliverables do Projeto<div class="line"></div></div>
+  <div class="st"><div class="dot"></div>3 Deliverables<div class="line"></div></div>
+  <div class="dlv"><div class="num">1</div><div class="body"><h4>Precificação de Subloc e Estratégia de Espaço</h4><p>Levantamento do custo por m². Proposta para sublocação das salas superiores. Repactuação do aluguel da Viva Fisio.</p><span class="deadline">⏰ Dezembro 2024</span></div></div>
+  <div class="dlv"><div class="num red">2</div><div class="body"><h4>Diagnóstico Completo da Empresa</h4><p>Todas as áreas: operacional, financeiro, comercial, processos e pessoas. Mapeamento AS IS → TO BE. Business plan.</p><span class="deadline">⏰ Janeiro — Fevereiro 2025</span></div></div>
+  <div class="dlv"><div class="num blue">3</div><div class="body"><h4>Plano de Recuperação e Crescimento</h4><p>Plano estratégico, tático e operacional. Meta: iniciar virada positiva em março. Integração com Viva Fisio.</p><span class="deadline">⏰ Março 2025</span></div></div>
 
-  <div class="deliverable">
-    <div class="num">1</div>
-    <div class="body">
-      <h4>Precificação de Subloc e Estratégia de Espaço</h4>
-      <p>Levantamento do custo por m² (áreas comuns e privativas). Proposta para sublocação das salas superiores a novo inquilino (CrossFit). Repactuação do aluguel da Viva Fisio.</p>
-      <span class="deadline">⏰ Dezembro 2024 — urgente</span>
-    </div>
-  </div>
-  <div class="deliverable">
-    <div class="num red">2</div>
-    <div class="body">
-      <h4>Diagnóstico Completo da Empresa</h4>
-      <p>Todas as áreas: operacional, financeiro, comercial, processos e pessoas. Mapeamento AS IS → TO BE. Business plan estruturado.</p>
-      <span class="deadline">⏰ Janeiro — Fevereiro 2025</span>
-    </div>
-  </div>
-  <div class="deliverable">
-    <div class="num blue">3</div>
-    <div class="body">
-      <h4>Plano de Recuperação e Crescimento</h4>
-      <p>Plano estratégico, tático e operacional com cronograma e custos. Meta: iniciar virada positiva já em março. Planejamento integrado com Viva Fisio.</p>
-      <span class="deadline">⏰ Março 2025</span>
-    </div>
+  <div class="st"><div class="dot"></div>Cronograma<div class="line"></div></div>
+  <div class="card"><div class="tl">
+    <div class="tl-item"><div class="tm">Dezembro 2024</div><div class="tt">Precificação do m² e estratégia de sublocação</div><div class="td">Revisão jurídica do contrato. Proposta para sublocatário.</div></div>
+    <div class="tl-item"><div class="tm">Janeiro 2025</div><div class="tt">Início do diagnóstico empresarial</div><div class="td">Mapeamento de processos e entrevistas. Theo viaja a partir de 18/jan.</div></div>
+    <div class="tl-item"><div class="tm">Fevereiro 2025</div><div class="tt">Entrega do diagnóstico + business plan</div><div class="td">Relatório com apontamentos de melhoria em todas as áreas.</div></div>
+    <div class="tl-item"><div class="tm">Março 2025</div><div class="tt">Plano de recuperação + início da implementação</div><div class="td">Meta: virada positiva ainda em março.</div></div>
+  </div></div>
+
+  <div class="st"><div class="dot"></div>Decisões<div class="line"></div></div>
+  <div class="dec"><div class="icon">⚠️</div><div class="text"><strong>Contrato crítico:</strong> vence julho/2025. Revisão jurídica urgente. Negociar renovação mínima de 2 anos + cláusula de sublocação.</div></div>
+  <div class="dec"><div class="icon">🤝</div><div class="text"><strong>Honorários:</strong> R$180/hora com parte em permuta por sessões de fisioterapia na Viva Fisio.</div></div>
+  <div class="dec"><div class="icon">📋</div><div class="text"><strong>Premissa:</strong> "fazer o básico bem feito" — autoridade de mercado existe, falta processo e organização. Foco: estruturação antes de expansão.</div></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     TAB 3 — A PLUR
+══════════════════════════════════════════════════ -->
+<div id="page-marca" class="page">
+
+  <div class="quote">
+    <p>Antes de ser tendência, já era verdade. Não é uma adaptação ao novo mercado — é o mercado que começa a se adaptar a nós.</p>
+    <div class="author">— Manifesto Plur Movimento</div>
   </div>
 
-  <div class="section-title"><div class="dot"></div>Cronograma<div class="line"></div></div>
+  <div class="st"><div class="dot"></div>O Que É a Plur<div class="line"></div></div>
+  <div class="g2">
+    <div class="card"><h3>Centro de Educação Corporal</h3><p>Um espaço seguro para o corpo se expressar sem julgamento. Treinamento funcional com metodologia própria, que respeita limites e constrói capacidades.</p></div>
+    <div class="card"><h3>Comunidade Real</h3><p>Sustenta o aluno em médio e longo prazo — envolvimento físico, emocional e social. Comunidade real, não avatar de Instagram.</p></div>
+    <div class="card"><h3>Filosofia em Forma de Treino</h3><p>Nasceu como CrossFit, mas transcendeu a metodologia. Princípios de Alex Viada, Ido Portal e educação somática aplicados no dia a dia.</p></div>
+    <div class="card"><h3>Ecossistema Integrado</h3><p>Integra fisioterapia e recovery de forma funcional e cotidiana com a Viva Fisio. Equipe multidisciplinar: psicólogos, fisioterapeutas e educadores físicos.</p></div>
+  </div>
+
+  <div class="st"><div class="dot"></div>Theo Abdalla — Fundador<div class="line"></div></div>
   <div class="card">
-    <div class="timeline">
-      <div class="tl-item"><div class="tl-month">Dezembro 2024</div><div class="tl-title">Precificação do m² e estratégia de sublocação</div><div class="tl-desc">Revisão jurídica do contrato de locação. Proposta para sublocatário.</div></div>
-      <div class="tl-item"><div class="tl-month">Janeiro 2025</div><div class="tl-title">Início do diagnóstico empresarial</div><div class="tl-desc">Mapeamento de processos e entrevistas. Obs.: Theo viaja a partir de 18/jan (~2 semanas).</div></div>
-      <div class="tl-item"><div class="tl-month">Fevereiro 2025</div><div class="tl-title">Entrega do diagnóstico completo + business plan</div><div class="tl-desc">Relatório com apontamentos de melhoria em todas as áreas.</div></div>
-      <div class="tl-item"><div class="tl-month">Março 2025</div><div class="tl-title">Plano de recuperação + início da implementação</div><div class="tl-desc">Meta: virada positiva do negócio ainda em março.</div></div>
+    <h3>"Por trás de um grande corpo, uma mente muito maior."</h3>
+    <p style="margin-top:.5rem">Essa frase está escrita na parede da PLUR — não como slogan, mas como verdade que orienta toda a filosofia.</p>
+    <ul style="margin-top:.75rem">
+      <li>Mais de <strong>9 anos de experiência</strong> no cenário local de Goiânia</li>
+      <li>Entende que muitos não cuidaram do corpo antes porque <strong>a vida não permitiu</strong></li>
+      <li>Construiu não um box, mas <strong>um tempo e espaço onde corpo, mente e história caminham juntos</strong></li>
+      <li>Presença frequente em rodas de networking, parcerias e recomendações orgânicas</li>
+    </ul>
+  </div>
+
+  <div class="st"><div class="dot"></div>Diferencial — O Que os Outros Não Conseguem Copiar<div class="line"></div></div>
+  <div class="compare">
+    <div class="compare-col bad">
+      <h4>O que os outros fazem</h4>
+      <ul>
+        <li>WODs competitivos e impessoais</li>
+        <li>Ambiente hostil para iniciantes</li>
+        <li>Rotina que só serve pra quem já está em forma</li>
+        <li>Foco estético sem estrutura para sustentar resultado</li>
+      </ul>
+    </div>
+    <div class="compare-col good">
+      <h4>O que a Plur faz</h4>
+      <ul>
+        <li>PLUR30 com resultados estéticos e de performance sustentáveis</li>
+        <li>Fisioterapia e recovery integrados no cotidiano</li>
+        <li>ALT Running Club — corrida leve, acessível e divertida</li>
+        <li>Alex Viada, Ido Portal e educação somática</li>
+        <li>Conecta alunos com a cidade, o corpo e entre si</li>
+      </ul>
     </div>
   </div>
 
-  <div class="section-title"><div class="dot"></div>Decisões e Alertas<div class="line"></div></div>
-  <div class="decision"><div class="icon">⚠️</div><div class="text"><strong>Contrato crítico:</strong> vence julho/2025. Revisão jurídica urgente. Negociar renovação mínima de 2 anos + cláusula de sublocação. Adequações de vigilância sanitária são de responsabilidade do proprietário.</div></div>
-  <div class="decision"><div class="icon">🤝</div><div class="text"><strong>Honorários:</strong> R$180/hora com parte em permuta por sessões de fisioterapia na Viva Fisio. Avaliação agendada para quinta-feira.</div></div>
-  <div class="decision"><div class="icon">📋</div><div class="text"><strong>Premissa:</strong> "fazer o básico bem feito" — a empresa tem autoridade de mercado, mas carece de processos e organização. Foco inicial: estruturação, não expansão.</div></div>
-
-  <div class="section-title"><div class="dot"></div>Próximos Passos<div class="line"></div></div>
-  <div class="grid-3">
-    <div class="step"><div class="step-num">Passo 1</div><p>Cliente retira contrato de locação para análise jurídica</p></div>
-    <div class="step"><div class="step-num">Passo 2</div><p>Levantar valor de m² e montar proposta de sublocação das salas</p></div>
-    <div class="step"><div class="step-num">Passo 3</div><p>Comunicar valor final dos honorários e formalizar proposta</p></div>
-    <div class="step"><div class="step-num">Passo 4</div><p>Avaliação fisioterapêutica para dimensionar permuta</p></div>
-    <div class="step"><div class="step-num">Passo 5</div><p>Alinhamento com Marcel sobre material didático</p></div>
-    <div class="step"><div class="step-num">Passo 6</div><p>Aceite → cronograma detalhado com milestones e responsáveis</p></div>
+  <div class="st"><div class="dot"></div>Provas Sociais<div class="line"></div></div>
+  <div class="stat-grid">
+    <div class="stat"><div class="sn">10+</div><div class="sl">Edições do PLUR30</div></div>
+    <div class="stat"><div class="sn">9+</div><div class="sl">Anos de experiência</div></div>
+    <div class="stat"><div class="sn">2 mil</div><div class="sl">Cadastros na base</div></div>
+    <div class="stat"><div class="sn">8%</div><div class="sl">Recorde de gordura eliminada em 30 dias (Amanda Daher)</div></div>
+    <div class="stat"><div class="sn">+6,6kg</div><div class="sl">Massa magra ganha em 30 dias (recorde)</div></div>
+    <div class="stat"><div class="sn">~4%</div><div class="sl">Média de gordura eliminada no PLUR30</div></div>
+  </div>
+  <div class="card">
+    <ul>
+      <li>Alunos que retornam para múltiplas edições do PLUR30 — não é desafio, é virada de chave</li>
+      <li>Retenção crescente de pessoas que antes não paravam em academia nenhuma</li>
+      <li>Pessoas que começaram "com medo do CrossFit" e hoje fazem clean &amp; jerk e correm 5km</li>
+      <li>Parcerias sólidas com espaços culturais, clínicas de saúde e marcas locais</li>
+    </ul>
   </div>
 
-</div><!-- /page-est -->
+  <div class="st"><div class="dot"></div>Público-Alvo<div class="line"></div></div>
+  <div class="g3">
+    <div class="hl"><div class="lbl">Perfil principal</div><div class="val">Mulheres de 25 a 40 anos</div></div>
+    <div class="hl"><div class="lbl">Classe social</div><div class="val">Média a média-alta</div></div>
+    <div class="hl"><div class="lbl">Localização</div><div class="val">Goiânia — GO</div></div>
+    <div class="hl"><div class="lbl">Postura</div><div class="val">Rejeita academias tradicionais e competitivas</div></div>
+  </div>
+
+  <div class="st"><div class="dot"></div>Visão de Futuro<div class="line"></div></div>
+  <div class="card">
+    <h3>O Primeiro Ecossistema Urbano de Movimento Assistido por IA</h3>
+    <ul style="margin-top:.5rem">
+      <li>Nova estrutura física com área de musculação, pilates e lanchonete saudável</li>
+      <li>Expansão da Viva Fisio com integração total entre treino e reabilitação</li>
+      <li><strong>IA integrada à recepção e personalização dos treinos</strong></li>
+      <li>Eventos itinerantes que ocupam a cidade com movimento e cultura</li>
+      <li>Parcerias com investidores e criadores de conteúdo para amplificar a mensagem</li>
+    </ul>
+  </div>
+
+  <div class="st"><div class="dot"></div>Proposta de Entrada de Sócio<div class="line"></div></div>
+  <div class="stat-grid">
+    <div class="stat"><div class="sn">R$ 335k</div><div class="sl">Receita real 2024</div></div>
+    <div class="stat"><div class="sn">R$ 670k</div><div class="sl">Valuation bruto (2× receita)</div></div>
+    <div class="stat"><div class="sn">R$ 430k</div><div class="sl">Valuation líquido (passivo absorvido)</div></div>
+    <div class="stat"><div class="sn">R$ 239k</div><div class="sl">Passivo total assumido</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <h3>Cenário 1 — Aporte à Vista</h3>
+      <ul>
+        <li>Aporte: <strong>R$ 172.371,22</strong></li>
+        <li>Participação: <strong>42% imediata</strong></li>
+        <li>Ideal para investidor com capital disponível e envolvimento ativo imediato</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Cenário 2 — Aporte Parcelado</h3>
+      <ul>
+        <li>Entrada: <strong>R$ 86.185,61</strong> (50% à vista)</li>
+        <li>Restante: <strong>12x de R$ 7.182,14</strong> sem juros</li>
+        <li>Participação integral de 40% transferida imediatamente</li>
+        <li>Cláusula de reversão proporcional em caso de inadimplência</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Justificativas além dos números</h3>
+    <ul>
+      <li><strong>Marca:</strong> reconhecida como referência em movimento consciente, alternativo e funcional em Goiânia</li>
+      <li><strong>9 anos de história</strong> com Theo como líder local</li>
+      <li><strong>Base de 2 mil cadastros</strong> para qualificar e trabalhar</li>
+      <li><strong>Potencial:</strong> faturamento pode ser multiplicado em 2 anos com formalização, sistema de vendas e marketing consistentes</li>
+      <li>Marca com potencial para linha de produtos, programas online e licenciamento</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     TAB 4 — PROGRAMAS
+══════════════════════════════════════════════════ -->
+<div id="page-prog" class="page">
+
+  <!-- PLUR30 -->
+  <div class="quote">
+    <p>O PLUR30 não acaba quando termina. Ele deixa uma marca. Muda a forma como a pessoa se relaciona com o exercício, a alimentação e os próprios limites.</p>
+    <div class="author">— Sobre o PLUR30</div>
+  </div>
+
+  <div class="st"><div class="dot"></div>PLUR30 — Corpo Forte, Mente Presente<div class="line"></div></div>
+  <div class="stat-grid">
+    <div class="stat"><div class="sn">30</div><div class="sl">Dias de imersão</div></div>
+    <div class="stat"><div class="sn">10+</div><div class="sl">Edições realizadas</div></div>
+    <div class="stat"><div class="sn">~4%</div><div class="sl">Gordura eliminada em média</div></div>
+    <div class="stat"><div class="sn">8%</div><div class="sl">Recorde de gordura eliminada (Amanda Daher)</div></div>
+    <div class="stat"><div class="sn">+6,6kg</div><div class="sl">Massa magra ganha (recorde)</div></div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <h3>Abordagem Multidisciplinar</h3>
+      <ul>
+        <li>Acompanhamento nutricional completo — avaliação física no início e fim</li>
+        <li>Parceria com psicóloga — rodas de conversa sobre comportamentos e gatilhos</li>
+        <li>Orientações de autocuidado: dermatologistas e terapeutas corporais</li>
+        <li>Espaços de escuta, troca e suporte emocional no grupo</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>O Que os Participantes Acessam</h3>
+      <ul>
+        <li>Treinos extras: força, funcionalidade e estética</li>
+        <li>Atividades de fim de semana: yoga, escalada, beach tennis, wakeboard, vôlei de areia</li>
+        <li>Vivências com parceiros locais: nutricionistas, fisioterapeutas, chefs de alimentação funcional</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Por Que os Alunos Voltam para Novas Edições</h3>
+    <ul>
+      <li>Não é um "desafio" — é uma <strong>ferramenta de virada de chave</strong></li>
+      <li>Muda a relação com o exercício, a alimentação, o espelho e os próprios limites</li>
+      <li>Resultado físico + emocional + social simultâneos</li>
+      <li>Começo de um novo estilo de vida: mais energia, leveza, pertencimento e prazer no movimento</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>PLUR30 na Essência da Nova Plur</h3>
+    <ul>
+      <li>Que o movimento deve ser prazeroso, não punitivo</li>
+      <li>Que o corpo ideal é o corpo vivo, funcional e respeitado</li>
+      <li>Que o bem-estar é construído em comunidade</li>
+      <li>Que os resultados de verdade vêm com acolhimento, ciência, consistência e propósito</li>
+    </ul>
+  </div>
+
+  <!-- ALT RUNNING CLUB -->
+  <div class="st" style="margin-top:3rem"><div class="dot"></div>ALT Running Club — Corrida para Quem Ama Se Mover<div class="line"></div></div>
+
+  <div class="quote">
+    <p>ALT de alternativo. ALT de autêntico. ALT como a tecla que te tira do automático. Aqui, todo passo tem valor. Todo corpo tem vez.</p>
+    <div class="author">— Manifesto ALT Running Club</div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <h3>O Que é o ALT</h3>
+      <p>Um clube de corrida diferente de tudo — enquanto muitos grupos colocam a corrida em um pedestal inatingível, com métricas e rankings sufocantes, o ALT propõe o oposto:</p>
+      <p style="margin-top:.5rem"><strong>Uma corrida real, de gente comum, de passos que respeitam o ritmo de cada corpo.</strong></p>
+      <p style="margin-top:.5rem">Correr aqui não é performar. É pertencer.</p>
+    </div>
+    <div class="card">
+      <h3>Frequência e Formato</h3>
+      <ul>
+        <li><strong>Corridas semanais</strong> — rotas acessíveis e acolhedoras</li>
+        <li><strong>Evento mensal</strong> — DJ ao vivo, café da manhã, locais itinerantes: bares alternativos, cafeterias culturais, espaços independentes</li>
+        <li>A cada edição: um novo lugar, um novo parceiro, uma nova experiência</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="g3">
+    <div class="card">
+      <h3>Além da Corrida</h3>
+      <ul>
+        <li>Mobilidade, fortalecimento e consciência corporal</li>
+        <li>Drops de camisetas exclusivas e collabs</li>
+        <li>Circuitos urbanos e verdes pela cidade</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Impacto no Ecossistema</h3>
+      <ul>
+        <li>Parcerias com marcas de corrida, moda e lifestyle</li>
+        <li>Cocriação com cafés, bares e espaços culturais</li>
+        <li>Conteúdo digital autêntico da cidade</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Por Que o Mercado Vai Olhar</h3>
+      <p>O mercado de corrida está saturado de performance, mas <strong>sedento por autenticidade</strong>. O ALT preenche essa lacuna: esporte + cultura + consciência + pertencimento.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     TAB 5 — NOVA VISÃO
+══════════════════════════════════════════════════ -->
+<div id="page-visao" class="page">
+
+  <div class="val-box">
+    <div style="font-size:.85rem;color:#a1a1aa;margin-bottom:.5rem">Moonshot Goal — Visão 12 Meses</div>
+    <div class="vn">O Primeiro Ecossistema Urbano</div>
+    <div class="vl">de Saúde, Movimento e Acolhimento Assistido por IA em Goiânia</div>
+  </div>
+
+  <div class="quote">
+    <p>Do zero ao infinito — um lugar para quem já se encontra no movimento e quem ainda nem começou. Não é só treino. É casa, é missão, é tribo.</p>
+    <div class="author">— Nova Visão Plur Movimento</div>
+  </div>
+
+  <div class="st"><div class="dot"></div>Posicionamento Duplo<div class="line"></div></div>
+  <div class="g2">
+    <div class="hl"><div class="lbl">Trilho 1</div><div class="val">Laboratório de performance humana assistida por IA — para quem quer ir mais longe</div></div>
+    <div class="hl green"><div class="lbl">Trilho 2</div><div class="val">Ponto de partida para quem nunca encontrou prazer no movimento — acolhimento e clareza</div></div>
+  </div>
+
+  <div class="st"><div class="dot"></div>Perfis de Usuário<div class="line"></div></div>
+  <div class="tw">
+    <table class="ptbl">
+      <thead><tr><th>Perfil</th><th>O que busca</th><th>O que a Plur entrega</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Iniciantes e sedentários</strong></td><td>Acolhimento, recomeço, sair da estagnação</td><td>Comunidade + estímulo gradual + linguagem acessível</td></tr>
+        <tr><td><strong>Intermediários inseguros</strong></td><td>Orientação, progressão, mais segurança</td><td>Treinos guiados + feedback constante + suporte da equipe</td></tr>
+        <tr><td><strong>Amantes do movimento</strong></td><td>Estética, mobilidade, bem-estar, rotina leve</td><td>Treinos eficientes, prazerosos, com liberdade</td></tr>
+        <tr><td><strong>Entusiastas de performance</strong></td><td>Evoluir no futevôlei, skate, corrida etc.</td><td>Treino direcionado + recuperação + IA + desafio</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="st"><div class="dot"></div>IA como Ferramenta de Humanização<div class="line"></div></div>
+  <div class="card">
+    <h3>Não é a IA que vai tornar tudo "frio". É ela que vai permitir um atendimento mais humanizado, mais certeiro.</h3>
+    <ul style="margin-top:.75rem">
+      <li><strong>Sugestões automáticas de treinos leves</strong> e orientações para "começar do zero"</li>
+      <li><strong>Mensagens motivacionais personalizadas</strong> com linguagem simples e humana</li>
+      <li><strong>Check-ins de bem-estar:</strong> "como você está se sentindo hoje?" antes de propor um treino</li>
+      <li><strong>Feedback emocional:</strong> "Você veio 3x essa semana! Isso muda tudo. Bora continuar?"</li>
+      <li>Organização de agenda para alunos do plano Passaporte — qual aula encaixa melhor em cada dia</li>
+    </ul>
+  </div>
+
+  <div class="st"><div class="dot"></div>Slogans Propostos<div class="line"></div></div>
+  <div class="g2">
+    <div class="hl"><div class="lbl">Opção 1</div><div class="val">"Movimento para todos. De verdade."</div></div>
+    <div class="hl"><div class="lbl">Opção 2</div><div class="val">"Você não precisa ser atleta. Só precisa se mover."</div></div>
+    <div class="hl blue"><div class="lbl">Opção 3</div><div class="val">"Aqui você começa. Aqui você evolui."</div></div>
+    <div class="hl blue"><div class="lbl">Opção 4</div><div class="val">"Treinar nunca foi tão seu."</div></div>
+  </div>
+
+  <div class="st"><div class="dot"></div>Iniciativas Práticas<div class="line"></div></div>
+  <div class="g3">
+    <div class="step"><div class="sn">Comece Aqui</div><p>Sessões semanais de boas-vindas — treino + acolhimento + roda de conversa para novos alunos</p></div>
+    <div class="step"><div class="sn">Painel de Marcos</div><p>Evolução com marcos afetivos: "1ª vez que terminei um treino", "1ª vez que voltei depois de parar"</p></div>
+    <div class="step"><div class="sn">Plur Talks</div><p>Microeventos internos: pessoas contando como saíram do sedentarismo — não só os exemplos de alta performance</p></div>
+    <div class="step"><div class="sn">Mentoria Aluno</div><p>Quem está mais avançado adota quem está começando — troca, escuta, conexão real</p></div>
+    <div class="step"><div class="sn">Novo Mantra</div><p>"Na Plur você começa de onde está. Com o corpo que tem. E vai até onde quiser."</p></div>
+    <div class="step"><div class="sn">Essência</div><p>Menos maca. Mais movimento. Menos pressa. Mais escuta. Menos obrigação. Mais sentido.</p></div>
+  </div>
+</div>
 
 <footer>
-  Plur Movimento &amp; Viva Fisio — Atas de Reunião · Uso interno
+  Plur Movimento &amp; Viva Fisio — Documentação Estratégica · Março 2026 · Uso interno
 </footer>
 
 <script>
-  function showTab(id) {
+  function showTab(id, btn) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     document.getElementById('page-' + id).classList.add('active');
-    event.target.classList.add('active');
+    btn.classList.add('active');
   }
 </script>
 </body>

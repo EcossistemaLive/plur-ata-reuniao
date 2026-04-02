@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ata de Reunião — Projeto Plur Movimento & Viva Fisio</title>
+  <style>
+    :root {
+      --plur:    #1a1a2e;
+      --accent:  #e94560;
+      --light:   #f5f5f5;
+      --card:    #ffffff;
+      --muted:   #6b7280;
+      --border:  #e5e7eb;
+      --green:   #10b981;
+      --yellow:  #f59e0b;
+      --blue:    #3b82f6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--light);
+      color: #1f2937;
+      line-height: 1.65;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--plur);
+      color: #fff;
+      padding: 3rem 2rem 2.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, #e9456022 0%, transparent 70%);
+    }
+    header .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: .3rem .8rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    header h1 {
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      margin-bottom: .5rem;
+    }
+    header h1 span { color: var(--accent); }
+    header p {
+      font-size: 1rem;
+      color: #a1a1aa;
+      margin-top: .4rem;
+    }
+
+    /* ── META STRIP ── */
+    .meta-strip {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0;
+    }
+    .meta-item {
+      padding: 1rem 2rem;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .meta-item:last-child { border-right: none; }
+    .meta-item .label {
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .meta-item .value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--plur);
+      margin-top: .2rem;
+    }
+
+    /* ── MAIN ── */
+    main {
+      max-width: 900px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      font-size: 1.1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--plur);
+      margin: 2.5rem 0 1rem;
+    }
+    .section-title .line {
+      flex: 1;
+      height: 2px;
+      background: var(--border);
+    }
+    .section-title .dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,.04);
+    }
+    .card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: .6rem;
+      color: var(--plur);
+    }
+    .card p, .card li {
+      font-size: .95rem;
+      color: #374151;
+    }
+    .card ul {
+      padding-left: 1.2rem;
+    }
+    .card ul li { margin-bottom: .35rem; }
+
+    /* ── CONTEXT GRID ── */
+    .context-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .context-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      border-left: 4px solid var(--accent);
+    }
+    .context-card .ctx-label {
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: .3rem;
+    }
+    .context-card .ctx-value {
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--plur);
+    }
+
+    /* ── DELIVERABLES ── */
+    .deliverables { display: flex; flex-direction: column; gap: 1rem; }
+    .deliverable {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+    }
+    .deliverable .num {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--plur);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .deliverable .num.accent { background: var(--accent); }
+    .deliverable .num.blue   { background: var(--blue); }
+    .deliverable .body { flex: 1; }
+    .deliverable .body h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--plur);
+      margin-bottom: .3rem;
+    }
+    .deliverable .body p {
+      font-size: .9rem;
+      color: #6b7280;
+      margin-bottom: .4rem;
+    }
+    .deliverable .body .deadline {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: .78rem;
+      font-weight: 700;
+      padding: .25rem .7rem;
+      border-radius: 999px;
+    }
+
+    /* ── TIMELINE ── */
+    .timeline { position: relative; padding-left: 1.5rem; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px; top: 0; bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+    .tl-item {
+      position: relative;
+      padding: 0 0 1.5rem 1.5rem;
+    }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -1px; top: 4px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--card);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    .tl-item .tl-month {
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--accent);
+      margin-bottom: .2rem;
+    }
+    .tl-item .tl-title {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--plur);
+    }
+    .tl-item .tl-desc {
+      font-size: .88rem;
+      color: var(--muted);
+      margin-top: .2rem;
+    }
+
+    /* ── DECISIONS ── */
+    .decisions { display: flex; flex-direction: column; gap: .75rem; }
+    .decision {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .decision .icon {
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      margin-top: .1rem;
+    }
+    .decision .text { font-size: .93rem; color: #374151; }
+    .decision .text strong { color: var(--plur); }
+
+    /* ── NEXT STEPS ── */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .step .step-num {
+      font-size: .7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--accent);
+      margin-bottom: .4rem;
+    }
+    .step p { font-size: .9rem; color: #374151; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--muted);
+      font-size: .82rem;
+      border-top: 1px solid var(--border);
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 600px) {
+      .meta-item { padding: .75rem 1rem; }
+      .deliverable { flex-direction: column; gap: .75rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">Ata de Reunião</div>
+  <h1>Projeto <span>Plur Movimento</span> &amp; Viva Fisio</h1>
+  <p>Reunião de alinhamento estratégico — consultoria de diagnóstico e recuperação</p>
+</header>
+
+<div class="meta-strip">
+  <div class="meta-item">
+    <div class="label">Data</div>
+    <div class="value">17 Dez 2024</div>
+  </div>
+  <div class="meta-item">
+    <div class="label">Duração</div>
+    <div class="value">~30 min</div>
+  </div>
+  <div class="meta-item">
+    <div class="label">Formato</div>
+    <div class="value">Remoto</div>
+  </div>
+  <div class="meta-item">
+    <div class="label">Status</div>
+    <div class="value" style="color:var(--green)">✓ Concluída</div>
+  </div>
+</div>
+
+<main>
+
+  <!-- CONTEXTO -->
+  <div class="section-title">
+    <div class="dot"></div>
+    Contexto do Projeto
+    <div class="line"></div>
+  </div>
+
+  <div class="context-grid">
+    <div class="context-card">
+      <div class="ctx-label">Cliente</div>
+      <div class="ctx-value">Plur Movimento</div>
+    </div>
+    <div class="context-card">
+      <div class="ctx-label">Responsável</div>
+      <div class="ctx-value">Theo (Tel) — fundador e treinador</div>
+    </div>
+    <div class="context-card">
+      <div class="ctx-label">Ecossistema</div>
+      <div class="ctx-value">Plur + Viva Fisio (sublocação)</div>
+    </div>
+    <div class="context-card">
+      <div class="ctx-label">Porte</div>
+      <div class="ctx-value">Micro — ~2 funcionários + sócio</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Situação Atual</h3>
+    <ul>
+      <li>Plur Movimento: academia funcional de CrossFit com estrutura de dois andares</li>
+      <li>Viva Fisio subloca parte do espaço físico da Plur (piso térreo)</li>
+      <li>Dois andares superiores possuem duas salas: <strong>90 m²</strong> e <strong>125 m²</strong></li>
+      <li>Saída turbulenta de sócio anterior deixou a empresa desorganizada</li>
+      <li>Queda significativa no número de alunos e faturamento nos últimos 4 anos</li>
+      <li>Contrato de locação do imóvel vence em <strong>julho de 2025</strong> — ponto crítico</li>
+      <li>BPO financeiro já contratado — área financeira em processo de organização</li>
+    </ul>
+  </div>
+
+  <!-- DEMANDAS -->
+  <div class="section-title">
+    <div class="dot"></div>
+    Demandas do Projeto
+    <div class="line"></div>
+  </div>
+
+  <div class="deliverables">
+    <div class="deliverable">
+      <div class="num">1</div>
+      <div class="body">
+        <h4>Precificação de Subloc e Estratégia de Espaço</h4>
+        <p>Levantamento do custo por metro quadrado (áreas comuns e privativas). Montagem de proposta para sublocação das salas superiores a novo inquilino (treinador de CrossFit). Repactuação do aluguel da Viva Fisio, hoje abaixo do valor de mercado.</p>
+        <span class="deadline">⏰ Prazo: Dezembro 2024 (urgente)</span>
+      </div>
+    </div>
+
+    <div class="deliverable">
+      <div class="num accent">2</div>
+      <div class="body">
+        <h4>Diagnóstico Completo da Empresa</h4>
+        <p>Diagnóstico em todas as áreas da empresa: operacional, financeiro, comercial, processos e pessoas. Levantamento e mapeamento de todos os processos (AS IS). Definição de processos TO BE com apontamento de melhorias. Entrega de business plan estruturado.</p>
+        <span class="deadline">⏰ Prazo: Janeiro — Fevereiro 2025</span>
+      </div>
+    </div>
+
+    <div class="deliverable">
+      <div class="num blue">3</div>
+      <div class="body">
+        <h4>Plano de Recuperação e Crescimento</h4>
+        <p>Plano completo com estratégia, tática e operação para recuperação da empresa. Cronograma detalhado com custos. Metas de retomada de alunos e faturamento. Inclui planejamento integrado com Viva Fisio (projeto de expansão em curso).</p>
+        <span class="deadline">⏰ Prazo: Março 2025</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="section-title">
+    <div class="dot"></div>
+    Cronograma
+    <div class="line"></div>
+  </div>
+
+  <div class="card">
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-month">Dezembro 2024</div>
+        <div class="tl-title">Precificação do m² e estratégia de sublocação</div>
+        <div class="tl-desc">Levantamento imediato. Revisão jurídica do contrato de locação com advogado do cliente. Montagem de proposta para sublocatário.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-month">Janeiro 2025</div>
+        <div class="tl-title">Início do diagnóstico empresarial</div>
+        <div class="tl-desc">Mapeamento de processos, entrevistas, levantamento de dados. Obs.: cliente viaja a partir de 18/jan por ~2 semanas.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-month">Fevereiro 2025</div>
+        <div class="tl-title">Entrega do diagnóstico completo</div>
+        <div class="tl-desc">Relatório com apontamentos de melhorias em todas as áreas. Business plan estruturado.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-month">Março 2025</div>
+        <div class="tl-title">Entrega do plano de recuperação + início da implementação</div>
+        <div class="tl-desc">Plano estratégico, tático e operacional. Meta: iniciar virada positiva do negócio já em março.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DECISÕES E ALERTAS -->
+  <div class="section-title">
+    <div class="dot"></div>
+    Decisões e Pontos de Atenção
+    <div class="line"></div>
+  </div>
+
+  <div class="decisions">
+    <div class="decision">
+      <div class="icon">⚠️</div>
+      <div class="text"><strong>Contrato de locação crítico:</strong> vence em julho de 2025. Necessidade urgente de revisão jurídica e negociação de renovação por pelo menos 2 anos, incluindo cláusula de permissão para sublocar. Adequações de vigilância sanitária são de responsabilidade do proprietário do imóvel.</div>
+    </div>
+    <div class="decision">
+      <div class="icon">🤝</div>
+      <div class="text"><strong>Modelo de honorários:</strong> valor base de R$ 180/hora com parte dos honorários em permuta por sessões de fisioterapia na Viva Fisio. Avaliação física agendada para quinta-feira. Precificação final a ser comunicada ao cliente.</div>
+    </div>
+    <div class="decision">
+      <div class="icon">🏗️</div>
+      <div class="text"><strong>Integração Viva Fisio:</strong> o projeto contempla planejamento integrado entre Plur e Viva Fisio, que possui consultoria especializada de São Paulo em execução para expansão e crescimento.</div>
+    </div>
+    <div class="decision">
+      <div class="icon">📋</div>
+      <div class="text"><strong>Premissa do projeto:</strong> "fazer o básico bem feito" — a empresa tem autoridade de mercado, mas carece de processos, organização e experiência do aluno. O foco inicial é estruturação, não expansão.</div>
+    </div>
+  </div>
+
+  <!-- PRÓXIMOS PASSOS -->
+  <div class="section-title">
+    <div class="dot"></div>
+    Próximos Passos
+    <div class="line"></div>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">Passo 1</div>
+      <p>Cliente retira e encaminha contrato de locação para análise jurídica com advogado</p>
+    </div>
+    <div class="step">
+      <div class="step-num">Passo 2</div>
+      <p>Levantar valor de mercado do m² e montar proposta de sublocação das salas superiores</p>
+    </div>
+    <div class="step">
+      <div class="step-num">Passo 3</div>
+      <p>Comunicar ao cliente o valor final dos honorários e formalizar proposta comercial</p>
+    </div>
+    <div class="step">
+      <div class="step-num">Passo 4</div>
+      <p>Avaliação fisioterapêutica na quinta-feira para dimensionar permuta de serviços</p>
+    </div>
+    <div class="step">
+      <div class="step-num">Passo 5</div>
+      <p>Alinhamento com Marcel sobre material didático do programa em desenvolvimento</p>
+    </div>
+    <div class="step">
+      <div class="step-num">Passo 6</div>
+      <p>Aceite do cliente → montar cronograma detalhado com milestones e responsáveis</p>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Plur Movimento &amp; Viva Fisio — Reunião de 17 de dezembro de 2024 · Documento de uso interno
+</footer>
+
+</body>
+</html>
